@@ -5,6 +5,10 @@
 [![CI](https://github.com/ramach05/withdraw-page/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ramach05/withdraw-page/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-13%20Vitest%20%2B%201%20Playwright-brightgreen)](#тесты)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Демо](https://img.shields.io/badge/%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C-brightgreen)](https://ramach05.github.io/withdraw-page/)
+
+**Живое демо:** [ramach05.github.io/withdraw-page](https://ramach05.github.io/withdraw-page/)
+Статическая сборка: API отвечает браузерный бэкенд с той же логикой (идемпотентный ключ, `409`, `500` по галочке «Симулировать ошибку запроса»). Заявки живут в памяти вкладки.
 
 
 Страница вывода средств: форма (сумма, получатель, подтверждение), отправка заявки в `API` с идемпотентным ключом, обработка ошибок (`409` и др.), `retry` при сетевой ошибке и при `5xx` без потери введённых данных, `AbortController` для отмены при уходе со страницы, защита от двойной отправки.

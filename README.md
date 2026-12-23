@@ -5,6 +5,10 @@
 [![CI](https://github.com/ramach05/withdraw-page/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ramach05/withdraw-page/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-13%20Vitest%20%2B%201%20Playwright-brightgreen)](#testing)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live demo](https://img.shields.io/badge/demo-open-brightgreen)](https://ramach05.github.io/withdraw-page/)
+
+**Live demo:** [ramach05.github.io/withdraw-page](https://ramach05.github.io/withdraw-page/)
+A static build where a browser backend answers the API calls with the same rules (idempotency key, `409`, `500` behind the "simulate request error" checkbox). Withdrawals live in the tab's memory.
 
 A money-withdrawal form built around its failure modes: every `POST` carries a
 UUID `Idempotency-Key`, network errors and 5xx retry up to 3 times without
