@@ -1,10 +1,19 @@
 import { API_BASE, getAuthHeaders } from "./config";
+import { demoFetch } from "./demoBackend";
 import type {
   Withdrawal,
   CreateWithdrawalPayload,
   ApiErrorBody,
 } from "@/types/withdrawal";
 import { WithdrawalApiError } from "@/types/withdrawal";
+
+/** Статическое демо без сервера: запросы обслуживает браузерный бэкенд */
+const isDemo = process.env.NEXT_PUBLIC_DEMO === "1";
+
+type TRequest = (url: string, init?: RequestInit) => Promise<Response>;
+
+// fetch читается в момент вызова: тесты подменяют globalThis.fetch уже после импорта модуля
+const request: TRequest = (url, init) => (isDemo ? demoFetch(url, init) : fetch(url, init));
 
 const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 1000;
@@ -52,7 +61,7 @@ export const createWithdrawal = async (
 
   for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
     try {
-      const response = await fetch(url, {
+      const response = await request(url, {
         method: "POST",
         headers,
         body: JSON.stringify(payload),
@@ -102,7 +111,7 @@ export const getWithdrawal = async (
   options?: { signal?: AbortSignal },
 ): Promise<Withdrawal> => {
   const url = `${API_BASE}/v1/withdrawals/${encodeURIComponent(id)}`;
-  const response = await fetch(url, {
+  const response = await request(url, {
     method: "GET",
     headers: getAuthHeaders(),
     signal: options?.signal,
