@@ -6,6 +6,7 @@ module.exports = [
   {
     ignores: [
       ".next/**",
+      "out/**",
       "node_modules/**",
       "*.config.js",
       "*.config.cjs",
